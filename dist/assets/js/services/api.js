@@ -40,14 +40,14 @@ export function loadNodes() {
     return state.rpc.call(RPC_METHODS.getNodesInformation, {}, true).then(function(result) {
         if (result) {
             const nodes = Array.isArray(result) ? result : Object.values(result);
-            state.nodes = nodes.filter(function(n) { return !n.hidden; });
+            state.nodes = nodes; // 后端已按登录态过滤隐藏节点
         }
     }).catch(function(err) {
         console.warn('common:getNodes failed, falling back:', err);
         return state.rpc.call(RPC_METHODS.getNodesInformationFallback, {}, true).then(function(result) {
             if (result) {
                 const nodes = Array.isArray(result) ? result : Object.values(result);
-                state.nodes = nodes.filter(function(n) { return !n.hidden; });
+                state.nodes = nodes; // 后端已按登录态过滤隐藏节点
             }
         });
     }).catch(function(err) {

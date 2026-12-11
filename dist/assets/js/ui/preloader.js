@@ -54,7 +54,7 @@ export function updateGreetingSubtitle() {
 
     const total = state.nodes.length;
     const online = state.onlineNodes.length;
-    const offline = total - online;
+    const offline = Math.max(0, total - online);
 
     const isZh = state.currentLang === 'zh-CN';
     let message = '';
